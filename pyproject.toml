@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shopee-sync"
+version = "0.1.0"
+description = "Assinatura, refresh de token, preco/estoque e push da Shopee Open Platform"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "httpx>=0.27",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "respx>=0.21"]
+
+[project.scripts]
+shopee-sync = "shopee.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["shopee*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
